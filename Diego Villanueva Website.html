@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d111a">
+<title>Diego Villanueva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-strong: rgba(24, 28, 40, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.24);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  --text: #fbfbff;
+  --text-muted: rgba(245, 247, 255, 0.72);
+  --text-dim: rgba(230, 234, 248, 0.52);
+  --shadow-lg: 0 30px 90px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color: var(--text);
+  background: #0d1220;
+  letter-spacing: -0.015em;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Vibrant Golden Gate / macOS Liquid Glass Wallpaper */
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 22% 18%, rgba(255, 138, 92, 0.52) 0%, transparent 45%),
+    radial-gradient(ellipse at 78% 22%, rgba(92, 166, 255, 0.58) 0%, transparent 44%),
+    radial-gradient(ellipse at 65% 78%, rgba(226, 98, 120, 0.48) 0%, transparent 42%),
+    radial-gradient(ellipse at 20% 82%, rgba(36, 178, 198, 0.45) 0%, transparent 44%),
+    linear-gradient(155deg, #1b2238 0%, #2c2544 45%, #161d2e 100%);
+  transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wallpaper::before,
+.wallpaper::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.45;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+.wallpaper::before {
+  width: 68vw; height: 68vw;
+  left: -24vw; top: -30vw;
+  background: radial-gradient(circle, #ff7b54, #c84b6b 55%, transparent 72%);
+}
+.wallpaper::after {
+  width: 72vw; height: 72vw;
+  right: -28vw; bottom: -32vw;
+  background: radial-gradient(circle, #4f8cff, #2bc0e4 55%, transparent 72%);
+  animation-delay: -9s;
+}
+/* Subtle Golden Gate silhouette horizon */
+.bridge-glow {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 18, 30, 0.38) 55%, rgba(10, 12, 22, 0.72) 100%);
+  pointer-events: none;
+}
+.bridge-svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(1200px, 115vw);
+  height: auto;
+  opacity: 0.24;
+  pointer-events: none;
+}
+@keyframes drift {
+  to { transform: translate(8vw, 6vh) scale(1.12); }
+}
+body.launchpad-open .wallpaper {
+  filter: blur(22px) saturate(1.25) brightness(0.8);
+  transform: scale(1.06);
+}
+
+/* Lock Screen */
+.lockscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(56px, 9vh, 96px) 24px clamp(42px, 7vh, 72px);
+  background: rgba(12, 14, 24, 0.14);
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+}
+.lockscreen.unlocked {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+.lock-top {
+  text-align: center;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+}
+.lock-date {
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 6px;
+}
+.lock-time {
+  font-size: clamp(76px, 14vw, 142px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+}
+.lock-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.lock-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  background: linear-gradient(145deg, rgba(255,255,255,0.34), rgba(255,255,255,0.1));
+  border: 1px solid rgba(255,255,255,0.38);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.28), var(--glass-highlight);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+.lock-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.unlock-btn {
+  margin-top: 4px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.12));
+  border: 1px solid rgba(255,255,255,0.36);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.28), var(--glass-highlight);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s;
+}
+.unlock-btn:hover {
+  transform: scale(1.045);
+  background: linear-gradient(180deg, rgba(255,255,255,0.36), rgba(255,255,255,0.18));
+}
+.unlock-btn:active {
+  transform: scale(0.97);
+}
+.lock-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: -0.01em;
+}
+
+/* Menu Bar */
+.menubar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 32px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  font-size: 13px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+  border-bottom: 1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(42px) saturate(190%);
+  -webkit-backdrop-filter: blur(42px) saturate(190%);
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: opacity 0.55s ease 0.15s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+body.unlocked .menubar {
+  opacity: 1;
+  transform: translateY(0);
+}
+.menu-left, .menu-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.menu-left strong { font-weight: 600; letter-spacing: -0.02em; }
+.menu-item { opacity: 0.88; font-weight: 400; }
+.menu-btn {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.9;
+  transition: background 0.15s;
+}
+.menu-btn:hover { background: rgba(255,255,255,0.16); }
+
+/* Desktop Landing */
+.desktop {
+  position: fixed;
+  inset: 32px 0 108px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition: opacity 0.6s ease 0.2s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+body.unlocked .desktop {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+body.launchpad-open .desktop {
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+.hero-kicker {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 12px;
+}
+.desktop h1 {
+  font-size: clamp(46px, 7vw, 84px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  margin: 0 0 16px;
+  text-shadow: 0 10px 40px rgba(0,0,0,0.22);
+}
+.desktop p {
+  max-width: 460px;
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.55;
+  color: rgba(248, 250, 255, 0.84);
+  margin: 0 0 26px;
+  font-weight: 400;
+}
+.desktop-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.88);
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.24);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--glass-highlight);
+}
+
+/* Real macOS Liquid Glass Dock (3 Apps Only, Custom SVG Icons) */
+.dock-wrap {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(140%);
+  z-index: 50;
+  padding: 9px 14px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.26), rgba(255,255,255,0.09) 48%, rgba(255,255,255,0.07));
+  border: 1px solid rgba(255,255,255,0.34);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.36), var(--glass-highlight);
+  backdrop-filter: blur(48px) saturate(210%);
+  -webkit-backdrop-filter: blur(48px) saturate(210%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+body.unlocked .dock-wrap {
+  transform: translateX(-50%) translateY(0);
+}
+.dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 64px;
+}
+.dock-item {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transform-origin: bottom center;
+  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.15), filter 0.18s;
+  will-change: transform;
+}
+.dock-item svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.28), inset 0 1px 1px rgba(255,255,255,0.45);
+}
+.dock-item::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 5px 11px;
+  border-radius: 9px;
+  background: rgba(20, 22, 32, 0.78);
+  border: 1px solid rgba(255,255,255,0.22);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s, transform 0.14s;
+}
+.dock-item:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.dock-item .active-dot {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.dock-item.active .active-dot { opacity: 1; }
+
+@keyframes dockBounce {
+  0%, 100% { translate: 0 0; }
+  22% { translate: 0 -22px; }
+  45% { translate: 0 0; }
+  65% { translate: 0 -10px; }
+  82% { translate: 0 0; }
+}
+.dock-item.bouncing {
+  animation: dockBounce 0.65s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+/* Launchpad Overlay */
+.launchpad {
+  position: fixed;
+  inset: 32px 0 96px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(22px, 4vh, 42px) 24px 20px;
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s;
+}
+.launchpad.open {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+.lp-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(20px, 3.5vh, 36px);
+  width: 100%;
+  max-width: 760px;
+}
+.lp-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lp-title {
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  margin: 0;
+  text-shadow: 0 4px 22px rgba(0,0,0,0.28);
+}
+.lp-search-wrap {
+  position: relative;
+  width: min(320px, 100%);
+}
+.lp-search-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+.lp-search {
+  width: 100%;
+  padding: 9px 14px 9px 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.26);
+  background: rgba(255,255,255,0.14);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: var(--glass-highlight);
+}
+.lp-search::placeholder { color: rgba(255,255,255,0.62); }
+.lp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: clamp(16px, 2.6vw, 28px);
+  width: min(860px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 8px 12px 24px;
+}
+.lp-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 12px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.22), var(--glass-highlight);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  transition: transform 0.2s cubic-bezier(0.2, 0.85, 0.25, 1), background 0.2s, border-color 0.2s;
+  text-align: center;
+}
+.lp-app:hover {
+  transform: translateY(-5px) scale(1.03);
+  background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.09));
+  border-color: rgba(255,255,255,0.38);
+}
+.lp-app:active { transform: scale(0.97); }
+.lp-app-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.26);
+}
+.lp-app-icon svg {
+  width: 66px;
+  height: 66px;
+  border-radius: 17px;
+  display: block;
+}
+.lp-app-name {
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  color: rgba(255,255,255,0.95);
+}
+.lp-app-sub {
+  font-size: 11px;
+  color: rgba(240,242,255,0.64);
+  margin-top: -6px;
+}
+
+/* Detail Window (macOS Liquid Glass) */
+.window {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -47%) scale(0.95);
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(580px, calc(100vh - 148px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(36, 40, 56, 0.78), rgba(20, 22, 34, 0.82));
+  border: 1px solid rgba(255,255,255,0.26);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.26);
+  backdrop-filter: blur(55px) saturate(190%);
+  -webkit-backdrop-filter: blur(55px) saturate(190%);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s;
+}
+.window.open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+.window-head {
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  position: relative;
+}
+.traffic { display: flex; gap: 8px; }
+.traffic button {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 1px 2px rgba(0,0,0,0.3);
+}
+.t-close { background: #ff5f57; }
+.t-min { background: #febc2e; }
+.t-max { background: #28c840; }
+.window-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: rgba(255,255,255,0.92);
+}
+.window-body {
+  padding: 28px 32px 34px;
+  overflow-y: auto;
+  user-select: text;
+}
+.win-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b8c7ff;
+  margin-bottom: 6px;
+}
+.window-body h2 {
+  font-size: clamp(26px, 3.6vw, 34px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  margin: 0 0 10px;
+}
+.window-body p {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--text-muted);
+  margin: 0 0 18px;
+}
+.win-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 22px;
+}
+.pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.9);
+}
+.win-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.win-card {
+  padding: 16px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.win-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+.win-card p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--text-muted);
+}
+.win-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(96, 152, 255, 0.85), rgba(56, 110, 235, 0.85));
+  border: 1px solid rgba(255,255,255,0.28);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: transform 0.16s, filter 0.16s;
+}
+.win-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.win-note {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .menubar { padding: 0 12px; }
+  .menu-item.hide-sm { display: none; }
+  .dock { gap: 12px; height: 58px; }
+  .dock-item { width: 54px; height: 54px; }
+  .lp-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .window-body { padding: 22px 20px 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wallpaper">
+  <div class="bridge-glow"></div>
+  <svg class="bridge-svg" viewBox="0 0 1440 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 288H1440" stroke="white" stroke-width="5" stroke-opacity="0.7"/>
+    <path d="M360 288V96H384V288M1056 288V96H1080V288" stroke="white" stroke-width="8" stroke-opacity="0.75"/>
+    <path d="M352 135H392M352 185H392M352 235H392M1048 135H1088M1048 185H1088M1048 235H1088" stroke="white" stroke-width="4" stroke-opacity="0.6"/>
+    <path d="M0 250C150 250 265 180 372 96C530 235 910 235 1068 96C1175 180 1290 250 1440 250" stroke="white" stroke-width="4" stroke-opacity="0.65"/>
+  </svg>
+</div>
+
+<!-- LOCK SCREEN -->
+<section class="lockscreen" id="lockscreen" aria-label="Lock screen">
+  <div class="lock-top">
+    <div class="lock-date" id="lockDate">Wednesday, December 23</div>
+    <div class="lock-time" id="lockTime">1:52</div>
+  </div>
+  <div class="lock-bottom">
+    <div class="lock-avatar">DV</div>
+    <div class="lock-name">Diego Villanueva</div>
+    <button class="unlock-btn" id="unlockBtn">Click to open</button>
+    <div class="lock-hint">or press Space / Enter</div>
+  </div>
+</section>
+
+<!-- MENU BAR -->
+<header class="menubar">
+  <div class="menu-left">
+    <span style="font-size:15px;line-height:1;">&#63743;</span>
+    <strong>DiegoOS</strong>
+    <button class="menu-btn hide-sm" id="homeBtn">Desktop</button>
+    <button class="menu-btn hide-sm" id="lockAgainBtn">Lock</button>
+  </div>
+  <div class="menu-right">
+    <span id="menuDate" class="hide-sm">Wed Dec 23</span>
+    <strong id="menuTime">1:52 AM</strong>
+  </div>
+</header>
+
+<!-- LANDING / DESKTOP -->
+<main class="desktop" id="desktop">
+  <div class="hero-kicker">Worcester Polytechnic Institute · Cybersecurity & Robotics</div>
+  <h1>DiegoOS</h1>
+  <p>Pick an app in the dock below to open its Launchpad with everything inside.</p>
+  <div class="desktop-hint">Academics &amp; Projects · Hobbies · Socials</div>
+</main>
+
+<!-- LAUNCHPAD OVERLAY -->
+<section class="launchpad" id="launchpad" aria-label="Launchpad">
+  <div class="lp-header">
+    <div class="lp-title-row">
+      <h2 class="lp-title" id="lpTitle">Academics &amp; Projects</h2>
+    </div>
+    <div class="lp-search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="lp-search" id="lpSearch" type="text" placeholder="Search items..." autocomplete="off">
+    </div>
+  </div>
+  <div class="lp-grid" id="lpGrid"></div>
+</section>
+
+<!-- DETAIL WINDOW -->
+<section class="window" id="detailWindow" aria-modal="true" role="dialog">
+  <div class="window-head">
+    <div class="traffic">
+      <button class="t-close" id="winClose" aria-label="Close"></button>
+      <button class="t-min" id="winMin" aria-label="Minimize"></button>
+      <button class="t-max" id="winMax" aria-label="Expand"></button>
+    </div>
+    <div class="window-title" id="winTitle">Details</div>
+  </div>
+  <div class="window-body" id="winBody"></div>
+</section>
+
+<!-- DOCK: 3 Custom SVG Illustrated Apps Only -->
+<div class="dock-wrap">
+  <nav class="dock" id="dock" aria-label="Dock">
+    <!-- 1. Academics & Projects -->
+    <button class="dock-item" data-cat="academics" data-label="Academics & Projects" aria-label="Academics and Projects">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gAcad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#4F8CFF"/><stop offset="1" stop-color="#2548B8"/>
+          </linearGradient>
+        </defs>
+        <rect width="80" height="80" rx="18" fill="url(#gAcad)"/>
+        <rect x="14" y="20" width="52" height="36" rx="5" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.85)" stroke-width="2.5"/>
+        <path d="M24 33L31 38L24 43" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M36 43H47" stroke="#A8D1FF" stroke-width="3" stroke-linecap="round"/>
+        <path d="M10 60H70" stroke="rgba(255,255,255,0.9)" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span class="active-dot"></span>
+    </button>
+
+    <!-- 2. Hobbies -->
+    <button class="dock-item" data-cat="hobbies" data-label="Hobbies" aria-label="Hobbies">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gHob" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FF7B54"/><stop offset="1" stop-color="#D9386B"/>
+          </linearGradient>
+        </defs>
+        <rect width="80" height="80" rx="18" fill="url(#gHob)"/>
+        <circle cx="40" cy="40" r="22" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/>
+        <path d="M40 28V52M28 40H52" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+        <circle cx="40" cy="40" r="9" fill="white" opacity="0.92"/>
+        <circle cx="40" cy="40" r="3.5" fill="#D9386B"/>
+      </svg>
+      <span class="active-dot"></span>
+    </button>
+
+    <!-- 3. Socials -->
+    <button class="dock-item" data-cat="socials" data-label="Socials" aria-label="Socials">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gSoc" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#33D1C6"/><stop offset="1" stop-color="#1E78B8"/>
+          </linearGradient>
+        </defs>
+        <rect width="80" height="80" rx="18" fill="url(#gSoc)"/>
+        <circle cx="40" cy="40" r="22" stroke="white" stroke-width="2.8" fill="rgba(255,255,255,0.14)"/>
+        <ellipse cx="40" cy="40" rx="10" ry="22" stroke="white" stroke-width="2.2"/>
+        <path d="M19 33H61M19 47H61" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="active-dot"></span>
+    </button>
+  </nav>
+</div>
+
+<script>
+const ICONS = {
+  shield: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iBlue)"/><path d="M33 14L49 20V32C49 42.5 42.2 50 33 53C23.8 50 17 42.5 17 32V20L33 14Z" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="2.4"/><path d="M27 33L31 37L39 28" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="iBlue" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#5B9BFF"/><stop offset="1" stop-color="#2952C9"/></linearGradient></defs></svg>`,
+  game: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iInd)"/><rect x="13" y="22" width="40" height="24" rx="10" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="2.4"/><path d="M24 30V38M20 34H28" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="42" cy="31" r="2.2" fill="#fff"/><circle cx="46" cy="36" r="2.2" fill="#fff"/><defs><linearGradient id="iInd" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#8B72FF"/><stop offset="1" stop-color="#4B37B3"/></linearGradient></defs></svg>`,
+  chart: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iTeal)"/><rect x="17" y="34" width="7" height="16" rx="2" fill="#fff"/><rect x="29.5" y="24" width="7" height="26" rx="2" fill="#fff" opacity="0.88"/><rect x="42" y="17" width="7" height="33" rx="2" fill="#fff"/><defs><linearGradient id="iTeal" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#35D0BA"/><stop offset="1" stop-color="#19729C"/></linearGradient></defs></svg>`,
+  lab: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iSlate)"/><path d="M27 16H39M29 16V27L18 46C16.8 48 18.2 50 20.5 50H45.5C47.8 50 49.2 48 48 46L37 27V16" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,0.16)"/><path d="M22 40H44" stroke="#7BE3FF" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="iSlate" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#4B5A78"/><stop offset="1" stop-color="#1F2638"/></linearGradient></defs></svg>`,
+  code: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iSky)"/><path d="M25 23L15 33L25 43M41 23L51 33L41 43M36 20L30 46" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="iSky" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#49B6FF"/><stop offset="1" stop-color="#1E6FD9"/></linearGradient></defs></svg>`,
+  target: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iVal)"/><circle cx="33" cy="33" r="17" stroke="#fff" stroke-width="2.4"/><circle cx="33" cy="33" r="9" stroke="#fff" stroke-width="2.2"/><circle cx="33" cy="33" r="3" fill="#fff"/><defs><linearGradient id="iVal" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#FF5869"/><stop offset="1" stop-color="#B0243D"/></linearGradient></defs></svg>`,
+  music: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iPink)"/><path d="M26 43V22L46 18V39" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="43" r="4.5" fill="#fff"/><circle cx="42" cy="39" r="4.5" fill="#fff"/><defs><linearGradient id="iPink" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#FF6B9D"/><stop offset="1" stop-color="#B8296B"/></linearGradient></defs></svg>`,
+  ball: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iGreen)"/><circle cx="33" cy="33" r="17" stroke="#fff" stroke-width="2.4" fill="rgba(255,255,255,0.16)"/><polygon points="33,24 41,30 38,39 28,39 25,30" fill="#fff"/><defs><linearGradient id="iGreen" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#36D17C"/><stop offset="1" stop-color="#198253"/></linearGradient></defs></svg>`,
+  flag: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iMint)"/><path d="M24 16V49M24 18L46 24L24 31" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,0.28)"/><path d="M18 49H30" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><defs><linearGradient id="iMint" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#48D4A8"/><stop offset="1" stop-color="#1B7E74"/></linearGradient></defs></svg>`,
+  pin: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iAmber)"/><circle cx="33" cy="33" r="16" stroke="#fff" stroke-width="2.5" fill="rgba(255,255,255,0.16)"/><circle cx="29" cy="27" r="2.6" fill="#fff"/><circle cx="36" cy="27" r="2.6" fill="#fff"/><circle cx="33" cy="34" r="2.6" fill="#fff"/><defs><linearGradient id="iAmber" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#FFA94D"/><stop offset="1" stop-color="#C9591D"/></linearGradient></defs></svg>`,
+  bot: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iViolet)"/><rect x="18" y="23" width="30" height="24" rx="7" stroke="#fff" stroke-width="2.5" fill="rgba(255,255,255,0.18)"/><circle cx="27" cy="35" r="2.8" fill="#fff"/><circle cx="39" cy="35" r="2.8" fill="#fff"/><path d="M33 15V23" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="iViolet" x1="0" y1="0" x2="66" y2="66"><stop stop-color="#9A7BFF"/><stop offset="1" stop-color="#5332B8"/></linearGradient></defs></svg>`,
+  gh: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="#1E2230"/><path d="M33 15C23 15 15 23 15 33C15 41 20.2 47.7 27.3 50.1C28.2 50.3 28.5 49.7 28.5 49.2V46C23.5 47.1 22.4 43.6 22.4 43.6C21.6 41.5 20.4 41 20.4 41C18.8 39.9 20.5 39.9 20.5 39.9C22.3 40 23.2 41.7 23.2 41.7C24.8 44.4 27.4 43.6 28.6 43.1C28.8 41.9 29.2 41.1 29.7 40.7C25.7 40.2 21.5 38.7 21.5 31.8C21.5 29.8 22.2 28.2 23.3 26.9C23.1 26.5 22.5 24.6 23.5 22.1C23.5 22.1 25 21.6 28.5 24C29.9 23.6 31.5 23.4 33 23.4C34.5 23.4 36.1 23.6 37.5 24C41 21.6 42.5 22.1 42.5 22.1C43.5 24.6 42.9 26.5 42.7 26.9C43.8 28.2 44.5 29.8 44.5 31.8C44.5 38.7 40.3 40.2 36.3 40.7C36.9 41.2 37.5 42.3 37.5 44V49.2C37.5 49.7 37.8 50.3 38.7 50.1C45.8 47.7 51 41 51 33C51 23 43 15 33 15Z" fill="#fff"/></svg>`,
+  li: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="#0A66C2"/><rect x="19" y="27" width="6.5" height="20" rx="1.5" fill="#fff"/><circle cx="22.25" cy="20.5" r="3.8" fill="#fff"/><path d="M31 27H37V29.8C38.1 28 40.4 26.5 43.3 26.5C48.1 26.5 50 29.7 50 34.8V47H43.5V36C43.5 33.4 42.7 31.7 40.4 31.7C38.2 31.7 37.5 33.3 37.5 36V47H31V27Z" fill="#fff"/></svg>`,
+  sp: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="#1DB954"/><path d="M19 26C28 23.2 39 23.6 47 27.6" stroke="#0D1F14" stroke-width="4" stroke-linecap="round"/><path d="M21 34C28.5 31.8 37.5 32.1 44.5 35.4" stroke="#0D1F14" stroke-width="3.6" stroke-linecap="round"/><path d="M23 41.5C29 39.8 36 40 42 42.6" stroke="#0D1F14" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+  ig: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="url(#iIG)"/><rect x="17" y="17" width="32" height="32" rx="9" stroke="#fff" stroke-width="3"/><circle cx="33" cy="33" r="7.5" stroke="#fff" stroke-width="3"/><circle cx="42.5" cy="23.5" r="2.2" fill="#fff"/><defs><linearGradient id="iIG" x1="0" y1="66" x2="66" y2="0"><stop stop-color="#FEDA75"/><stop offset="0.4" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs></svg>`,
+  yt: `<svg viewBox="0 0 66 66" fill="none"><rect width="66" height="66" rx="17" fill="#FF2D2D"/><polygon points="27,22 46,33 27,44" fill="#fff"/></svg>`
+};
+
+const DATA = {
+  academics: {
+    title: "Academics & Projects",
+    items: [
+      {
+        name: "About Me",
+        sub: "WPI · Cybersecurity",
+        icon: ICONS.shield,
+        kicker: "Worcester Polytechnic Institute",
+        heading: "Diego Villanueva",
+        body: "Cybersecurity engineering student at Worcester Polytechnic Institute who likes building things, solving problems and competing. My work sits between software, security, esports and music.",
+        pills: ["Cybersecurity", "Full-stack dev", "Data science", "Offensive security"],
+        cards: [
+          { title: "Security mindset", text: "Interested in offensive security, bug hunting and the systems that keep technology running." },
+          { title: "Builder", text: "Turning class projects and ideas into real tools people can actually use." }
+        ]
+      },
+      {
+        name: "Coursework & Stack",
+        sub: "Languages & Skills",
+        icon: ICONS.code,
+        kicker: "Academics",
+        heading: "What I Work With",
+        body: "Core coursework and tools from engineering classes and personal builds.",
+        pills: ["Java", "C++", "Python", "Assembly", "SQL", "JavaScript", "Next.js", "FastAPI", "Rust"]
+      },
+      {
+        name: "Double Trouble",
+        sub: "Strategy Game",
+        icon: ICONS.game,
+        kicker: "Featured Project",
+        heading: "Double Trouble",
+        body: "A browser-based strategy game ported from Java Swing to HTML, CSS and JavaScript with difficulty levels, game logic, coins and unlockable ball skins.",
+        pills: ["Java Swing", "HTML / CSS / JS", "Game logic"],
+        link: { label: "View on GitHub", url: "https://hxr3.github.io/Double-Trouble/" }
+      },
+      {
+        name: "Valor-Market",
+        sub: "Next.js · FastAPI",
+        icon: ICONS.chart,
+        kicker: "Featured Project",
+        heading: "Valor-Market",
+        body: "A Valorant team-builder and player valuation platform inspired by VLR.gg, built with a Next.js frontend and FastAPI backend.",
+        pills: ["Next.js", "FastAPI", "Python", "Valorant"],
+        link: { label: "View on GitHub", url: "https://github.com/hxr3/Valormarkt" }
+      },
+      {
+        name: "Cybersecurity Lab (IN PROGRESS)",
+        sub: "Write-ups & Tools",
+        icon: ICONS.lab,
+        kicker: "Lab & Research",
+        heading: "Cybersecurity Lab",
+        body: "A space for security experiments, digital forensics work, scripts and technical write-ups.",
+        pills: ["Forensics", "Assembly", "Scripting"],
+        link: { label: "GitHub Repositories", url: "https://github.com/" }
+      },
+      
+    ]
+  },
+  hobbies: {
+    title: "Hobbies",
+    items: [
+      {
+        name: "Competitive Valorant",
+        sub: "Looking For Team",
+        icon: ICONS.target,
+        kicker: "Competitive Gaming",
+        heading: "Valorant",
+        body: "Semi-pro Valorant player. Played for WPI Esports 2 years in a row for NECC and CVAL, played semi-pro with Lionz Academy. This is where I spend most of my time outside of work sadly",
+        pills: ["LFT", "Semi-pro", "Immortal"],
+        link: { label: "Open Valorant Tracker", url: "https://tracker.gg/valorant/profile/riot/era%23hiro/overview" }
+      },
+      {
+        name: "Music",
+        sub: "DJing and Engineering",
+        icon: ICONS.music,
+        kicker: "Behind the Decks",
+        heading: "DJing & Music Studio",
+        body: "DJ/Engineer who knows DAWs like Ableton and FL Studio with expertise in Hip-Hop, Dembow, Reggaeton and EDM beats",
+        pills: ["DJ Sets", "Serato", "SoundCloud"],
+        link: { label: "Open SoundCloud", url: "https://soundcloud.com/luvthevision" }
+      },
+      {
+        name: "Soccer",
+        sub: "Competitive Sport",
+        icon: ICONS.ball,
+        kicker: "Outside the Screen",
+        heading: "Soccer",
+        body: "Played in school and still enjoy the competition, teamwork and game itself. I actively support Liverpool Football Club"
+      },
+      {
+        name: "Golf",
+        sub: "Weekend Rounds",
+        icon: ICONS.flag,
+        kicker: "Outside the Screen",
+        heading: "Golf",
+        body: "A good excuse to get outside and work on being slightly less inconsistent. Love going to the driving range with my friends when I'm free"
+      },
+      {
+        name: "Bowling",
+        sub: "Sebelen Center",
+        icon: ICONS.pin,
+        kicker: "Competitive Sport",
+        heading: "Bowling",
+        body: "Highschool Competitive bowling, Either you're good in bed or good in bowling."
+      },
+      {
+        name: "Robotics",
+        sub: "NASA HERC",
+        icon: ICONS.bot,
+        kicker: "Engineering",
+        heading: "Robotics",
+        body: "NASA HERC robotics experience and a continued interest in building things that move, pushed me to double major in robotics. (Prof. Negron I miss you)"
+      }
+    ]
+  },
+  socials: {
+    title: "Socials",
+    items: [
+      {
+        name: "GitHub",
+        sub: "Code & Projects",
+        icon: ICONS.gh,
+        kicker: "Social",
+        heading: "GitHub",
+        body: "Check out my repositories, class projects and experiments.",
+        link: { label: "Open GitHub", url: "https://github.com/hxr3" }
+      },
+      {
+        name: "LinkedIn", 
+        sub: "Professional",
+        icon: ICONS.li,
+        kicker: "Social",
+        heading: "LinkedIn",
+        body: "Connect with me for engineering, cybersecurity and internship opportunities.",
+        link: { label: "Open LinkedIn", url: "https://linkedin.com/in/diego-villanueva-31a9b0443" }
+      },
+      {
+        name: "Instagram",
+        sub: "Photos & Life",
+        icon: ICONS.ig,
+        kicker: "Social",
+        heading: "Instagram",
+        body: "Photos, clips and everyday updates.",
+        link: { label: "Open Instagram", url: "https://www.instagram.com/diegovillanueva1" }
+      },
+      {
+        name: "Spotify",
+        sub: "Music & Playlists",
+        icon: ICONS.sp,
+        kicker: "Social",
+        heading: "Spotify",
+        body: "See what I am listening to and browse my playlists.",
+        link: { label: "Open Spotify", url: "https://open.spotify.com/user/diegovillanuevamena?si=0b408a91809842d9" }
+      },
+      {
+        name: "YouTube",
+        sub: "Videos & Montages",
+        icon: ICONS.yt,
+        kicker: "Social",
+        heading: "YouTube",
+        body: "Gameplay montages, highlights and video uploads.",
+        link: { label: "Open YouTube", url: "https://www.youtube.com/@wheel." }
+      },
+      {
+        name: "Valorant Tracker",
+        sub: "Stats & History",
+        icon: ICONS.target,
+        kicker: "Gaming",
+        heading: "Valorant Tracker",
+        body: "View rank, match history, stats and performance.",
+        link: { label: "Open Tracker.gg", url: "https://tracker.gg/valorant/profile/riot/era%23hiro/overview" }
+      },
+    ]
+  }
+};
+
+// Clock
+function updateClock() {
+  const now = new Date();
+  const hh = now.getHours() % 12 || 12;
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  document.getElementById('lockTime').textContent = `${hh}:${mm}`;
+  document.getElementById('lockDate').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  document.getElementById('menuTime').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  document.getElementById('menuDate').textContent = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// Lock / Unlock
+const lockscreen = document.getElementById('lockscreen');
+function unlock() {
+  if (document.body.classList.contains('unlocked')) return;
+  lockscreen.classList.add('unlocked');
+  document.body.classList.add('unlocked');
+}
+function lockAgain() {
+  closeWindow();
+  closeLaunchpad();
+  lockscreen.classList.remove('unlocked');
+  document.body.classList.remove('unlocked');
+}
+document.getElementById('unlockBtn').addEventListener('click', unlock);
+document.getElementById('lockAgainBtn').addEventListener('click', lockAgain);
+document.addEventListener('keydown', (e) => {
+  if (!document.body.classList.contains('unlocked') && (e.key === ' ' || e.key === 'Enter')) {
+    e.preventDefault();
+    unlock();
+  } else if (e.key === 'Escape') {
+    if (detailWindow.classList.contains('open')) closeWindow();
+    else if (launchpad.classList.contains('open')) closeLaunchpad();
+  }
+});
+
+// Dock Magnification & Bounce
+const dock = document.getElementById('dock');
+const dockItems = [...dock.querySelectorAll('.dock-item')];
+dock.addEventListener('mousemove', (e) => {
+  if (window.matchMedia('(hover: none)').matches) return;
+  dockItems.forEach((item) => {
+    const rect = item.getBoundingClientRect();
+    const center = rect.left + rect.width / 2;
+    const dist = Math.abs(e.clientX - center);
+    const scale = dist < 130 ? 1 + (1 - dist / 130) * 0.42 : 1;
+    const lift = dist < 130 ? (1 - dist / 130) * -14 : 0;
+    item.style.transform = `translateY(${lift}px) scale(${scale})`;
+  });
+});
+dock.addEventListener('mouseleave', () => {
+  dockItems.forEach((item) => { item.style.transform = ''; });
+});
+
+// Launchpad & Windows
+const launchpad = document.getElementById('launchpad');
+const lpTitle = document.getElementById('lpTitle');
+const lpGrid = document.getElementById('lpGrid');
+const lpSearch = document.getElementById('lpSearch');
+const detailWindow = document.getElementById('detailWindow');
+const winTitle = document.getElementById('winTitle');
+const winBody = document.getElementById('winBody');
+let currentCat = null;
+
+function renderLaunchpad(cat, query = '') {
+  const info = DATA[cat];
+  if (!info) return;
+  lpTitle.textContent = info.title;
+  const q = query.trim().toLowerCase();
+  const filtered = info.items.filter(it =>
+    !q || it.name.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q)
+  );
+  lpGrid.innerHTML = filtered.map((it, idx) => `
+    <button class="lp-app" data-cat="${cat}" data-idx="${info.items.indexOf(it)}">
+      <span class="lp-app-icon">${it.icon}</span>
+      <span class="lp-app-name">${it.name}</span>
+      <span class="lp-app-sub">${it.sub}</span>
+    </button>
+  `).join('');
+  lpGrid.querySelectorAll('.lp-app').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = DATA[btn.dataset.cat].items[Number(btn.dataset.idx)];
+      openWindow(item);
+    });
+  });
+}
+
+function openLaunchpad(cat, el) {
+  closeWindow();
+  if (el) {
+    el.classList.remove('bouncing');
+    void el.offsetWidth;
+    el.classList.add('bouncing');
+  }
+  currentCat = cat;
+  lpSearch.value = '';
+  renderLaunchpad(cat);
+  launchpad.classList.add('open');
+  document.body.classList.add('launchpad-open');
+  dockItems.forEach(d => d.classList.toggle('active', d.dataset.cat === cat));
+}
+
+function closeLaunchpad() {
+  launchpad.classList.remove('open');
+  document.body.classList.remove('launchpad-open');
+  dockItems.forEach(d => d.classList.remove('active'));
+  currentCat = null;
+}
+
+function openWindow(item) {
+  winTitle.textContent = item.name;
+  const pills = item.pills ? `<div class="win-pills">${item.pills.map(p => `<span class="pill">${p}</span>`).join('')}</div>` : '';
+  const cards = item.cards ? `<div class="win-cards">${item.cards.map(c => `<div class="win-card"><h3>${c.title}</h3><p>${c.text}</p></div>`).join('')}</div>` : '';
+  const link = item.link ? `<a class="win-btn" href="${item.link.url}" target="_blank" rel="noreferrer">${item.link.label} ↗</a>` : '';
+  winBody.innerHTML = `
+    <div class="win-kicker">${item.kicker || ''}</div>
+    <h2>${item.heading}</h2>
+    <p>${item.body}</p>
+    ${pills}
+    ${cards}
+    ${link}
+  `;
+  detailWindow.classList.add('open');
+}
+
+function closeWindow() {
+  detailWindow.classList.remove('open');
+}
+
+dockItems.forEach(btn => {
+  btn.addEventListener('click', () => openLaunchpad(btn.dataset.cat, btn));
+});
+lpSearch.addEventListener('input', (e) => {
+  if (currentCat) renderLaunchpad(currentCat, e.target.value);
+});
+document.getElementById('homeBtn').addEventListener('click', () => {
+  closeWindow();
+  closeLaunchpad();
+});
+document.getElementById('winClose').addEventListener('click', closeWindow);
+document.getElementById('winMin').addEventListener('click', closeWindow);
+document.getElementById('winMax').addEventListener('click', () => {
+  const expanded = detailWindow.style.width === 'min(1020px, calc(100vw - 24px))';
+  detailWindow.style.width = expanded ? '' : 'min(1020px, calc(100vw - 24px))';
+  detailWindow.style.maxHeight = expanded ? '' : 'min(700px, calc(100vh - 120px))';
+});
+// Click backdrop inside launchpad to go back to desktop
+launchpad.addEventListener('click', (e) => {
+  if (e.target === launchpad) closeLaunchpad();
+});
+</script>
+</body>
+</html>
